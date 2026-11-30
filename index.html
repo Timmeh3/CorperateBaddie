@@ -2,8 +2,14 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Baddie">
+<meta name="theme-color" content="#17121c">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="manifest" href="manifest.webmanifest">
 <title>Corporate Baddie</title>
 <style>
 /* VOICE: cheeky, glossy, office-chic arcade
@@ -12,7 +18,7 @@
    COLOUR and TYPE: aubergine housing, warm beige floor, hot pink + gold accents; bold system sans
    LAYOUT: one canvas scaled to fit the window, HUD bar on top */
 html,body{margin:0;height:100%;background:#17121c;overflow:hidden}
-#wrap{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;background:radial-gradient(circle at 50% 40%,#2c2133,#120e16 75%)}
+#wrap{position:fixed;inset:0;box-sizing:border-box;padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);display:flex;align-items:center;justify-content:center;background:radial-gradient(circle at 50% 40%,#2c2133,#120e16 75%)}
 html,body{touch-action:none;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;-webkit-tap-highlight-color:transparent}
 #rot{display:none;position:fixed;inset:0;z-index:5;flex-direction:column;align-items:center;justify-content:center;gap:12px;background:#1b1420;color:#fff;font:700 20px/1.3 "Segoe UI",system-ui,-apple-system,sans-serif;text-align:center;padding:24px}
 #rot b{font-size:56px;display:block;animation:tilt 1.6s ease-in-out infinite}
@@ -32,7 +38,8 @@ const W=960,H=600,TOP=64,DAY=150;
 const FONT='"Segoe UI",system-ui,-apple-system,"Helvetica Neue",Arial,sans-serif';
 const cv=document.getElementById('c'),ctx=cv.getContext('2d');
 let S=1,DPR=1;
-function resize(){DPR=window.devicePixelRatio||1;S=Math.min(innerWidth/W,innerHeight/H)*0.97;cv.style.width=W*S+'px';cv.style.height=H*S+'px';cv.width=Math.round(W*S*DPR);cv.height=Math.round(H*S*DPR);}
+const wrapEl=document.getElementById('wrap');
+function resize(){DPR=window.devicePixelRatio||1;const cs=getComputedStyle(wrapEl),aw=innerWidth-parseFloat(cs.paddingLeft||0)-parseFloat(cs.paddingRight||0),ah=innerHeight-parseFloat(cs.paddingTop||0)-parseFloat(cs.paddingBottom||0);S=Math.min(aw/W,ah/H)*0.97;cv.style.width=W*S+'px';cv.style.height=H*S+'px';cv.width=Math.round(W*S*DPR);cv.height=Math.round(H*S*DPR);}
 addEventListener('resize',resize);addEventListener('orientationchange',()=>setTimeout(resize,200));if(window.visualViewport)visualViewport.addEventListener('resize',resize);resize();
 
 const rand=(a,b)=>a+Math.random()*(b-a),pick=a=>a[Math.floor(Math.random()*a.length)];
